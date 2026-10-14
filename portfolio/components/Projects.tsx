@@ -11,6 +11,7 @@ interface Project {
   bullets: string[];
   tech: string[];
   github?: string;
+  live?: string;
   release?: string;
   featured?: boolean;
 }
@@ -18,6 +19,35 @@ interface Project {
 const PROJECTS: Project[] = [
   {
     index: "01",
+    title: "WorkPulse",
+    period: "Oct 2026 — Present",
+    context:
+      "Multi-tenant time tracking + insights platform — React frontend and Go API, shipped as a hardened Docker Compose stack.",
+    bullets: [
+      "Built a Go (Gin) REST API on SQLite/GORM with role-based access (super admin, admin, manager, employee) and strict per-company data isolation.",
+      "Implemented token auth with hashed bearer sessions, bcrypt passwords, audited impersonation, and soft-deactivation that preserves every time entry.",
+      "Structured the React frontend with hexagonal architecture + atomic design; deployed behind Caddy (auto-TLS) and nginx (CSP, rate limiting) with daily DB backups.",
+    ],
+    tech: ["Go", "Gin", "React", "SQLite", "Docker", "Caddy", "nginx"],
+    github: "https://github.com/DiegoAlfaro1/WorkPulse",
+    featured: true,
+  },
+  {
+    index: "02",
+    title: "Fundación Merendón",
+    period: "Jul 2026",
+    context:
+      "Website for a Honduran non-profit with 20 years of conservation and community work in the Merendón mountain range.",
+    bullets: [
+      "Designed and built a Spanish-language site covering programs, environmental education, partners, impact stats, and donations.",
+      "Accessible by default — skip link, semantic landmarks, and reduced-motion-aware scroll reveals; SEO and Open Graph metadata.",
+      "Deployed as a static site on Cloudflare Pages via Wrangler.",
+    ],
+    tech: ["React", "TypeScript", "Vite", "Cloudflare Pages"],
+    live: "https://fundacion-merendon-frontend.pages.dev/",
+  },
+  {
+    index: "03",
     title: "ShroomID",
     period: "Oct 2025 — Dec 2025",
     context:
@@ -33,7 +63,7 @@ const PROJECTS: Project[] = [
     featured: true,
   },
   {
-    index: "02",
+    index: "04",
     title: "Inventory & Employee Management System",
     period: "Feb 2025 — Jun 2025",
     context:
@@ -47,7 +77,7 @@ const PROJECTS: Project[] = [
     featured: true,
   },
   {
-    index: "03",
+    index: "05",
     title: "Customer Survey Management App",
     period: "Feb 2024 — Jun 2024",
     context:
@@ -212,11 +242,12 @@ function ProjectCard({ project, delay }: { project: Project; delay: number }) {
         ))}
       </div>
 
-      {/* github + release links */}
+      {/* github / live + release links */}
       <div style={{ display: "flex", gap: "1.25rem", flexWrap: "wrap", alignItems: "center" }}>
-        {project.github && (
+        {([[project.github, "GitHub"], [project.live, "Live site"]] as const).map(([href, label]) => href && (
           <a
-            href={project.github}
+            key={label}
+            href={href}
             target="_blank"
             rel="noopener noreferrer"
             style={{
@@ -240,9 +271,9 @@ function ProjectCard({ project, delay }: { project: Project; delay: number }) {
               (e.currentTarget as HTMLElement).style.borderColor = "transparent";
             }}
           >
-            ↗ GitHub
+            ↗ {label}
           </a>
-        )}
+        ))}
         {project.release && (
           <a
             href={project.release}
