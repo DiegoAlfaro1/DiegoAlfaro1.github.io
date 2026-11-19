@@ -19,35 +19,6 @@ interface Project {
 const PROJECTS: Project[] = [
   {
     index: "01",
-    title: "WorkPulse",
-    period: "Oct 2026 — Present",
-    context:
-      "Multi-tenant time tracking + insights platform — React frontend and Go API, shipped as a hardened Docker Compose stack.",
-    bullets: [
-      "Built a Go (Gin) REST API on SQLite/GORM with role-based access (super admin, admin, manager, employee) and strict per-company data isolation.",
-      "Implemented token auth with hashed bearer sessions, bcrypt passwords, audited impersonation, and soft-deactivation that preserves every time entry.",
-      "Structured the React frontend with hexagonal architecture + atomic design; deployed behind Caddy (auto-TLS) and nginx (CSP, rate limiting) with daily DB backups.",
-    ],
-    tech: ["Go", "Gin", "React", "SQLite", "Docker", "Caddy", "nginx"],
-    github: "https://github.com/DiegoAlfaro1/WorkPulse",
-    featured: true,
-  },
-  {
-    index: "02",
-    title: "Fundación Merendón",
-    period: "Jul 2026",
-    context:
-      "Website for a Honduran non-profit with 20 years of conservation and community work in the Merendón mountain range.",
-    bullets: [
-      "Designed and built a Spanish-language site covering programs, environmental education, partners, impact stats, and donations.",
-      "Accessible by default — skip link, semantic landmarks, and reduced-motion-aware scroll reveals; SEO and Open Graph metadata.",
-      "Deployed as a static site on Cloudflare Pages via Wrangler.",
-    ],
-    tech: ["React", "TypeScript", "Vite", "Cloudflare Pages"],
-    live: "https://fundacion-merendon-frontend.pages.dev/",
-  },
-  {
-    index: "03",
     title: "ShroomID",
     period: "Oct 2025 — Dec 2025",
     context:
@@ -61,6 +32,35 @@ const PROJECTS: Project[] = [
     github: "https://github.com/DiegoAlfaro1/ShroomID",
     release: "https://github.com/DiegoAlfaro1/ShroomID/releases/tag/v1.0.0",
     featured: true,
+  },
+  {
+    index: "02",
+    title: "MiBarra",
+    period: "Nov 2026 — Present",
+    context:
+      "Coffee shop platform for ordering drinks and earning loyalty rewards — a customer mobile app plus a web dashboard for shop staff, on a Supabase backend.",
+    bullets: [
+      "Built a monorepo (npm workspaces) with an Expo/React Native customer app for iOS, Android and web, a staff dashboard, and a shared TypeScript package.",
+      "Designed a Postgres data model secured with row-level security for owner, manager, barista and customer roles; sensitive actions run through audited database functions and are covered by pgTAP tests.",
+      "Implemented idempotent checkout via Edge Functions with server-side pricing, an append-only loyalty points ledger, and realtime live orders for the dashboard; deployed on Cloudflare Pages.",
+    ],
+    tech: ["React Native", "Expo", "TypeScript", "Supabase", "PostgreSQL", "Deno", "Cloudflare Pages"],
+    github: "https://github.com/DiegoAlfaro1/MiBarra",
+    featured: true,
+  },
+  {
+    index: "03",
+    title: "Fundación Merendón",
+    period: "Jul 2026",
+    context:
+      "Website for a Honduran non-profit with 20 years of conservation and community work in the Merendón mountain range.",
+    bullets: [
+      "Designed and built a Spanish-language site covering programs, environmental education, partners, impact stats, and donations.",
+      "Accessible by default — skip link, semantic landmarks, and reduced-motion-aware scroll reveals; SEO and Open Graph metadata.",
+      "Deployed as a static site on Cloudflare Pages via Wrangler.",
+    ],
+    tech: ["React", "TypeScript", "Vite", "Cloudflare Pages"],
+    live: "https://fundacion-merendon-frontend-8oj.pages.dev/",
   },
   {
     index: "04",
@@ -89,6 +89,21 @@ const PROJECTS: Project[] = [
     ],
     tech: ["React", "Express.js", "Node.js", "PostgreSQL", "CRON"],
     github: "https://github.com/DiegoAlfaro1/novus-magnusstella",
+  },
+  {
+    index: "06",
+    title: "WorkPulse",
+    period: "Oct 2026 — Present",
+    context:
+      "Multi-tenant time tracking + insights platform — React frontend and Go API, shipped as a hardened Docker Compose stack.",
+    bullets: [
+      "Built a Go (Gin) REST API on SQLite/GORM with role-based access (super admin, admin, manager, employee) and strict per-company data isolation.",
+      "Implemented token auth with hashed bearer sessions, bcrypt passwords, audited impersonation, and soft-deactivation that preserves every time entry.",
+      "Structured the React frontend with hexagonal architecture + atomic design; deployed behind Caddy (auto-TLS) and nginx (CSP, rate limiting) with daily DB backups.",
+    ],
+    tech: ["Go", "Gin", "React", "SQLite", "Docker", "Caddy", "nginx"],
+    github: "https://github.com/DiegoAlfaro1/WorkPulse",
+    featured: true,
   },
 ];
 
@@ -147,7 +162,10 @@ function ProjectCard({ project, delay }: { project: Project; delay: number }) {
       </div>
 
       {/* period */}
-      <p className="label" style={{ marginBottom: "0.75rem", color: "rgba(245,240,232,0.35)" }}>
+      <p
+        className='label'
+        style={{ marginBottom: "0.75rem", color: "rgba(245,240,232,0.35)" }}
+      >
         {project.period}
       </p>
 
@@ -221,7 +239,14 @@ function ProjectCard({ project, delay }: { project: Project; delay: number }) {
       </ul>
 
       {/* tech chips */}
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", marginBottom: "1.5rem" }}>
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "0.5rem",
+          marginBottom: "1.5rem",
+        }}
+      >
         {project.tech.map((t) => (
           <span
             key={t}
@@ -243,42 +268,59 @@ function ProjectCard({ project, delay }: { project: Project; delay: number }) {
       </div>
 
       {/* github / live + release links */}
-      <div style={{ display: "flex", gap: "1.25rem", flexWrap: "wrap", alignItems: "center" }}>
-        {([[project.github, "GitHub"], [project.live, "Live site"]] as const).map(([href, label]) => href && (
-          <a
-            key={label}
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: "0.72rem",
-              fontWeight: 700,
-              letterSpacing: "0.12em",
-              textTransform: "uppercase",
-              color: "var(--amber)",
-              textDecoration: "none",
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "0.4rem",
-              borderBottom: "1px solid transparent",
-              transition: "border-color 0.2s",
-            }}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.borderColor = "var(--amber)";
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.borderColor = "transparent";
-            }}
-          >
-            ↗ {label}
-          </a>
-        ))}
+      <div
+        style={{
+          display: "flex",
+          gap: "1.25rem",
+          flexWrap: "wrap",
+          alignItems: "center",
+        }}
+      >
+        {(
+          [
+            [project.github, "GitHub"],
+            [project.live, "Live site"],
+          ] as const
+        ).map(
+          ([href, label]) =>
+            href && (
+              <a
+                key={label}
+                href={href}
+                target='_blank'
+                rel='noopener noreferrer'
+                style={{
+                  fontFamily: "var(--font-mono)",
+                  fontSize: "0.72rem",
+                  fontWeight: 700,
+                  letterSpacing: "0.12em",
+                  textTransform: "uppercase",
+                  color: "var(--amber)",
+                  textDecoration: "none",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "0.4rem",
+                  borderBottom: "1px solid transparent",
+                  transition: "border-color 0.2s",
+                }}
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLElement).style.borderColor =
+                    "var(--amber)";
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLElement).style.borderColor =
+                    "transparent";
+                }}
+              >
+                ↗ {label}
+              </a>
+            ),
+        )}
         {project.release && (
           <a
             href={project.release}
-            target="_blank"
-            rel="noopener noreferrer"
+            target='_blank'
+            rel='noopener noreferrer'
             style={{
               fontFamily: "var(--font-mono)",
               fontSize: "0.72rem",
@@ -319,15 +361,15 @@ export default function Projects() {
 
   return (
     <section
-      id="projects"
-      className="section"
+      id='projects'
+      className='section'
       style={{ borderTop: "1px solid rgba(232,160,32,0.18)" }}
     >
-      <div className="container">
+      <div className='container'>
         {/* section header */}
         <div ref={headerRef} style={{ marginBottom: "4rem" }}>
           <motion.p
-            className="label"
+            className='label'
             initial={{ opacity: 0, x: -20 }}
             animate={headerInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.4 }}
@@ -337,14 +379,13 @@ export default function Projects() {
           </motion.p>
 
           <motion.h2
-            className="display"
+            className='display'
             initial={{ opacity: 0, y: 30 }}
             animate={headerInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             style={{ fontSize: "clamp(2rem, 4vw, 3.5rem)" }}
           >
-            Selected{" "}
-            <span style={{ color: "var(--amber)" }}>work.</span>
+            Selected <span style={{ color: "var(--amber)" }}>work.</span>
           </motion.h2>
         </div>
 
@@ -352,7 +393,8 @@ export default function Projects() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 480px), 1fr))",
+            gridTemplateColumns:
+              "repeat(auto-fit, minmax(min(100%, 480px), 1fr))",
             gap: "1.5rem",
           }}
         >
