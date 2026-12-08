@@ -105,6 +105,20 @@ const PROJECTS: Project[] = [
     github: "https://github.com/DiegoAlfaro1/WorkPulse",
     featured: true,
   },
+  {
+    index: "07",
+    title: "literest",
+    period: "Nov 2026",
+    context:
+      "PostgREST-compatible REST server on top of SQLite, written in Rust — point supabase-js at it and the same code runs unchanged.",
+    bullets: [
+      "Built a single-binary server (axum + tokio + rusqlite) — 2.9 MB release build with SQLite bundled, ready to accept connections in ~3 ms.",
+      "Implemented filters, ordering, pagination, exact counts, .single() and insert/update/delete with RETURNING, with PostgREST-shaped errors and Postgres SQLSTATE codes.",
+      "Verified with a conformance suite that diffs supabase-js queries against real PostgREST + Postgres: 58/58 cases match, run in CI on every push; all SQL values are bound parameters.",
+    ],
+    tech: ["Rust", "axum", "tokio", "SQLite", "supabase-js", "GitHub Actions"],
+    github: "https://github.com/DiegoAlfaro1/literest",
+  },
 ];
 
 function ProjectCard({ project, delay }: { project: Project; delay: number }) {
