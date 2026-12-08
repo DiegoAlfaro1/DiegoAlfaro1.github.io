@@ -19,6 +19,35 @@ interface Project {
 const PROJECTS: Project[] = [
   {
     index: "01",
+    title: "WorkPulse",
+    period: "Oct 2026 — Present",
+    context:
+      "Multi-tenant time tracking + insights platform — React frontend and Go API, shipped as a hardened Docker Compose stack.",
+    bullets: [
+      "Built a Go (Gin) REST API on SQLite/GORM with role-based access (super admin, admin, manager, employee) and strict per-company data isolation.",
+      "Implemented token auth with hashed bearer sessions, bcrypt passwords, audited impersonation, and soft-deactivation that preserves every time entry.",
+      "Structured the React frontend with hexagonal architecture + atomic design; deployed behind Caddy (auto-TLS) and nginx (CSP, rate limiting) with daily DB backups.",
+    ],
+    tech: ["Go", "Gin", "React", "SQLite", "Docker", "Caddy", "nginx"],
+    github: "https://github.com/DiegoAlfaro1/WorkPulse",
+    featured: true,
+  },
+  {
+    index: "02",
+    title: "literest",
+    period: "Nov 2026",
+    context:
+      "PostgREST-compatible REST server on top of SQLite, written in Rust — point supabase-js at it and the same code runs unchanged.",
+    bullets: [
+      "Built a single-binary server (axum + tokio + rusqlite) — 2.9 MB release build with SQLite bundled, ready to accept connections in ~3 ms.",
+      "Implemented filters, ordering, pagination, exact counts, .single() and insert/update/delete with RETURNING, with PostgREST-shaped errors and Postgres SQLSTATE codes.",
+      "Verified with a conformance suite that diffs supabase-js queries against real PostgREST + Postgres: 58/58 cases match, run in CI on every push; all SQL values are bound parameters.",
+    ],
+    tech: ["Rust", "axum", "tokio", "SQLite", "supabase-js", "GitHub Actions"],
+    github: "https://github.com/DiegoAlfaro1/literest",
+  },
+  {
+    index: "03",
     title: "ShroomID",
     period: "Oct 2025 — Dec 2025",
     context:
@@ -34,7 +63,7 @@ const PROJECTS: Project[] = [
     featured: true,
   },
   {
-    index: "02",
+    index: "04",
     title: "MiBarra",
     period: "Nov 2026 — Present",
     context:
@@ -49,21 +78,7 @@ const PROJECTS: Project[] = [
     featured: true,
   },
   {
-    index: "03",
-    title: "Fundación Merendón",
-    period: "Jul 2026",
-    context:
-      "Website for a Honduran non-profit with 20 years of conservation and community work in the Merendón mountain range.",
-    bullets: [
-      "Designed and built a Spanish-language site covering programs, environmental education, partners, impact stats, and donations.",
-      "Accessible by default — skip link, semantic landmarks, and reduced-motion-aware scroll reveals; SEO and Open Graph metadata.",
-      "Deployed as a static site on Cloudflare Pages via Wrangler.",
-    ],
-    tech: ["React", "TypeScript", "Vite", "Cloudflare Pages"],
-    live: "https://fundacion-merendon-frontend-8oj.pages.dev/",
-  },
-  {
-    index: "04",
+    index: "05",
     title: "Inventory & Employee Management System",
     period: "Feb 2025 — Jun 2025",
     context:
@@ -77,47 +92,18 @@ const PROJECTS: Project[] = [
     featured: true,
   },
   {
-    index: "05",
-    title: "Customer Survey Management App",
-    period: "Feb 2024 — Jun 2024",
-    context:
-      "Customer satisfaction survey platform for Zebrands — automated email delivery, analytics dashboard, and template editor.",
-    bullets: [
-      "Full-stack app with Express.js backend and EJS frontend; deployed on proprietary server infrastructure.",
-      "Implemented CRON job automation for scheduled email delivery and designed full ER models and relational schemas.",
-      "Built secure login, search improvements, and UI/UX redesigns with robust error-handling mechanisms.",
-    ],
-    tech: ["React", "Express.js", "Node.js", "PostgreSQL", "CRON"],
-    github: "https://github.com/DiegoAlfaro1/novus-magnusstella",
-  },
-  {
     index: "06",
-    title: "WorkPulse",
-    period: "Oct 2026 — Present",
+    title: "Fundación Merendón",
+    period: "Jul 2026",
     context:
-      "Multi-tenant time tracking + insights platform — React frontend and Go API, shipped as a hardened Docker Compose stack.",
+      "Website for a Honduran non-profit with 20 years of conservation and community work in the Merendón mountain range.",
     bullets: [
-      "Built a Go (Gin) REST API on SQLite/GORM with role-based access (super admin, admin, manager, employee) and strict per-company data isolation.",
-      "Implemented token auth with hashed bearer sessions, bcrypt passwords, audited impersonation, and soft-deactivation that preserves every time entry.",
-      "Structured the React frontend with hexagonal architecture + atomic design; deployed behind Caddy (auto-TLS) and nginx (CSP, rate limiting) with daily DB backups.",
+      "Designed and built a Spanish-language site covering programs, environmental education, partners, impact stats, and donations.",
+      "Accessible by default — skip link, semantic landmarks, and reduced-motion-aware scroll reveals; SEO and Open Graph metadata.",
+      "Deployed as a static site on Cloudflare Pages via Wrangler.",
     ],
-    tech: ["Go", "Gin", "React", "SQLite", "Docker", "Caddy", "nginx"],
-    github: "https://github.com/DiegoAlfaro1/WorkPulse",
-    featured: true,
-  },
-  {
-    index: "07",
-    title: "literest",
-    period: "Nov 2026",
-    context:
-      "PostgREST-compatible REST server on top of SQLite, written in Rust — point supabase-js at it and the same code runs unchanged.",
-    bullets: [
-      "Built a single-binary server (axum + tokio + rusqlite) — 2.9 MB release build with SQLite bundled, ready to accept connections in ~3 ms.",
-      "Implemented filters, ordering, pagination, exact counts, .single() and insert/update/delete with RETURNING, with PostgREST-shaped errors and Postgres SQLSTATE codes.",
-      "Verified with a conformance suite that diffs supabase-js queries against real PostgREST + Postgres: 58/58 cases match, run in CI on every push; all SQL values are bound parameters.",
-    ],
-    tech: ["Rust", "axum", "tokio", "SQLite", "supabase-js", "GitHub Actions"],
-    github: "https://github.com/DiegoAlfaro1/literest",
+    tech: ["React", "TypeScript", "Vite", "Cloudflare Pages"],
+    live: "https://fundacion-merendon-frontend-8oj.pages.dev/",
   },
 ];
 
